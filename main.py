@@ -22,11 +22,6 @@ def main():
                 distance = alarm.get_distance()
                 print(f"Distance: {distance:.2f} cm")
 
-
-                # Block 3: Automatic alarm
-                alarm.update_alarm()
-                print(f"Automatic Alarm ON: {alarm.alarm_on}")
-
                 # Block 4: Silence button
                 alarm.stop_alarm()
                 print(f"Alarm after button: {alarm.alarm_on}")
