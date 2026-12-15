@@ -18,7 +18,9 @@ def main():
                 #########################################
                 pass # REMOVE THIS LINE
                 ####### IMPLEMENT YOUR CODE HERE ########
-
+                distance = alarm.get_distance()
+                print(f"Distance: {distance:.2f} cm")
+                time.sleep(0.3)
                 #########################################
             except ProximityCollisionAlarmError as e:
                 print(f"[FAULT] {e}")
