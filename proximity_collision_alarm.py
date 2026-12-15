@@ -14,6 +14,9 @@ class ProximityCollisionAlarm:
         GPIO.output(7, GPIO.LOW)
 
         GPIO.setup(11, GPIO.IN)
+        GPIO.setup(15, GPIO.OUT)
+        GPIO.output(15, GPIO.LOW)
+        self.alarm_on = False
         pass
 
     def get_distance(self) -> float:
@@ -50,7 +53,15 @@ class ProximityCollisionAlarm:
         return float(distance)
 
     def set_buzzer(self, state: bool) -> None:
-        pass
+        if not isinstance(state, bool):
+            raise ProximityCollisionAlarmError("Buzzer state must be a boolean")
+
+        if state:
+            GPIO.output(15, GPIO.HIGH)
+        else:
+            GPIO.output(15, GPIO.LOW)
+
+        self.alarm_on = state
 
     def update_alarm(self) -> None:
         pass
@@ -59,4 +70,5 @@ class ProximityCollisionAlarm:
         pass
 
     def cleanup(self) -> None:
+        GPIO.output(15, GPIO.LOW)
         GPIO.cleanup()

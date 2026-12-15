@@ -20,7 +20,12 @@ def main():
                 ####### IMPLEMENT YOUR CODE HERE ########
                 distance = alarm.get_distance()
                 print(f"Distance: {distance:.2f} cm")
-                time.sleep(0.3)
+
+                alarm.set_buzzer(True)
+                time.sleep(1)
+
+                alarm.set_buzzer(False)
+                time.sleep(1)
                 #########################################
             except ProximityCollisionAlarmError as e:
                 print(f"[FAULT] {e}")
