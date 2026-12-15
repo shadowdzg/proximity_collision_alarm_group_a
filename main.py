@@ -16,18 +16,20 @@ def main():
         while True:
             try:
                 #########################################
-                pass # REMOVE THIS LINE
+
                 ####### IMPLEMENT YOUR CODE HERE ########
-                distance = alarm.get_distance()
                 # Block 1: Test distance sensor
                 distance = alarm.get_distance()
                 print(f"Distance: {distance:.2f} cm")
 
 
-
-                # Block 3: Test automatic alarm
+                # Block 3: Automatic alarm
                 alarm.update_alarm()
                 print(f"Automatic Alarm ON: {alarm.alarm_on}")
+
+                # Block 4: Silence button
+                alarm.stop_alarm()
+                print(f"Alarm after button: {alarm.alarm_on}")
 
                 time.sleep(0.3)
 
