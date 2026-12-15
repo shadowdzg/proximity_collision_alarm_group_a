@@ -31,7 +31,7 @@ def main():
 
                 time.sleep(0.3)
 
-                #########################################
+                ############################/#############
             except ProximityCollisionAlarmError as e:
                 print(f"[FAULT] {e}")
             time.sleep(0.3)
