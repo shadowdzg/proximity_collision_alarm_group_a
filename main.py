@@ -19,13 +19,18 @@ def main():
                 pass # REMOVE THIS LINE
                 ####### IMPLEMENT YOUR CODE HERE ########
                 distance = alarm.get_distance()
+                # Block 1: Test distance sensor
+                distance = alarm.get_distance()
                 print(f"Distance: {distance:.2f} cm")
 
-                alarm.set_buzzer(True)
-                time.sleep(1)
 
-                alarm.set_buzzer(False)
-                time.sleep(1)
+
+                # Block 3: Test automatic alarm
+                alarm.update_alarm()
+                print(f"Automatic Alarm ON: {alarm.alarm_on}")
+
+                time.sleep(0.3)
+
                 #########################################
             except ProximityCollisionAlarmError as e:
                 print(f"[FAULT] {e}")
